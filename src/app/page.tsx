@@ -2,37 +2,14 @@ import Image from "next/image";
 
 const history = (
   <>
-    <strong>Carl Gustafs Stads Frivilliga Skarpskytteförenings Musikkår</strong>
-    , numer <em>Eskilstuna Skyttemusikkår</em>, bildades 1861 för att leda
-    skyttarna och deras familjer till skjutbanan. Det var då Reveljmarschen
-    uppstod.
+    När Eskilstuna Skyttemusikkår bildades 1861 marscherade vi i täten för skyttarna och deras familjer på väg till skjutbanan, och det var då Reveljen tog form. I dag ger vi temakonserter i Eskilstuna konserthall, spelar på Fristadstorget och medverkar vid stadens nationaldagsfirande.<em>Välkommen att lyssna på oss!</em>
   </>
 );
 
 export default function Home() {
   return (
-    <main className="box-border h-svh  p-2 text-foreground sm:p-3 lg:py-10 ">
-      <section className="mx-auto grid h-full max-w-560 grid-rows-[auto_minmax(0,2fr)_minmax(0,1fr)_auto] gap-2 sm:gap-3">
-        <h1 className="font-display font-semibold">
-          <span className="sr-only">Skyttemusikkåren</span>
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 1000 100"
-            preserveAspectRatio="none"
-            className="block h-[min(10vw,18svh)] w-full fill-current overflow-visible"
-          >
-            <text
-              x="0"
-              y="87"
-              fontSize="110"
-              textLength="1000"
-              lengthAdjust="spacingAndGlyphs"
-            >
-              SKYT<tspan dx="2">TEMUSIKKÅREN</tspan>
-            </text>
-          </svg>
-        </h1>
-
+    <main className="box-border h-svh bg-[#f3f0d9] text-[#4c6195] p-5 md:p-10 lg:p-20">
+      <section className="mx-auto grid h-full max-w-560 grid-rows-[minmax(0,2fr)_minmax(0,1fr)_auto] gap-2 sm:gap-3">
         <div className="grid min-h-0 grid-cols-2 gap-2 sm:gap-3">
           <figure className="relative min-h-0 overflow-hidden">
             <Image
@@ -86,9 +63,29 @@ export default function Home() {
           </figure>
         </div>
 
-        <p className="font-[Helvetica_Neue,Arial,sans-serif] text-sm text-center tracking-[-0.035em]">
-          {history}
-        </p>
+        <footer className="relative sm:-mt-[min(5vw,9svh)]">
+          <h1 className="font-[Arial_Black,Arial,sans-serif] font-black">
+            <span className="sr-only">Skyttemusikkåren</span>
+            <span aria-hidden="true" className="block text-[min(13vw,9svh)] leading-[0.86] tracking-tighter sm:hidden">
+              SKYTTE<br />MUSIKKÅREN
+            </span>
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 1000 100"
+              className="hidden h-auto w-full fill-current overflow-visible sm:block"
+            >
+              <text x="0" y="90" fontSize="100" textLength="1000" lengthAdjust="spacingAndGlyphs">
+                SKYTTEMUSIKKÅREN
+              </text>
+            </svg>
+          </h1>
+          <div className="mt-2 flex flex-col gap-2 sm:mt-1 sm:flex-row sm:items-start sm:justify-between sm:gap-x-4">
+            <p className="order-2 max-w-2xl flex-1 text-base leading-snug sm:order-none sm:text-xs">{history}</p>
+            <p className="font-[Arial_Black,Arial,sans-serif] text-2xl leading-none font-black tracking-tighter uppercase sm:ml-auto sm:text-3xl">
+              Eskilstuna
+            </p>
+          </div>
+        </footer>
       </section>
     </main>
   );
