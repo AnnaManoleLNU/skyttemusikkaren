@@ -3,6 +3,29 @@
 @import "shadcn/tailwind.css";
 @import "@fontsource/cormorant-garamond/600.css";
 
+@font-face {
+  font-family: "Archivo Black";
+  src: url("/fonts/archivo-black-400-latin.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
+    U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Archivo Black";
+  src: url("/fonts/archivo-black-400-latin-ext.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,
+    U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB,
+    U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
@@ -14,7 +37,11 @@
   --text-2xl: 1.5rem;
   --text-3xl: 1.875rem;
   --text-4xl: 2.25rem;
-  --text-poster-copy: clamp(var(--text-xs), min(1.65vw, 3.8svh), var(--text-3xl));
+  --text-poster-copy: clamp(
+    var(--text-xs),
+    min(1.65vw, 3.8svh),
+    var(--text-3xl)
+  );
   --text-poster-copy--line-height: 1.2;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -162,4 +189,674 @@
 
 .font-script {
   font-family: var(--font-italiano);
+}
+
+/* The public site keeps the original poster's blue, cream and photographic grid. */
+.orchestra-site {
+  --site-ink: #3d5181;
+  --site-paper: #f3f0d9;
+  background: var(--site-paper);
+  color: var(--site-ink);
+  min-height: 100vh;
+}
+.orchestra-site ::selection {
+  background: #3d5181;
+  color: #f3f0d9;
+}
+.orchestra-site a:focus-visible,
+.orchestra-site button:focus-visible {
+  outline: 3px solid var(--site-ink);
+  outline-offset: 4px;
+}
+.wrap {
+  width: min(100% - 5rem, 1600px);
+  margin-inline: auto;
+}
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+  padding-block: 1.4rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+.site-name {
+  display: block;
+  flex: 0 0 auto;
+  width: clamp(165px, 16vw, 210px);
+}
+.site-monogram {
+  display: none;
+  width: 100%;
+  height: 48px;
+  background: var(--site-ink);
+  mask: url("/monogram.png") center / contain no-repeat;
+  -webkit-mask: url("/monogram.png") center / contain no-repeat;
+}
+.site-wordmark {
+  display: block;
+  width: 100%;
+  aspect-ratio: 548 / 176;
+  background: var(--site-ink);
+  mask: url("/logotext.png") center / contain no-repeat;
+  -webkit-mask: url("/logotext.png") center / contain no-repeat;
+}
+.menu-toggle {
+  display: none;
+}
+.site-header nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.4rem;
+}
+.site-header a,
+.site-footer a {
+  text-decoration: none;
+}
+.site-header nav a,
+.site-header nav a:visited {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.5rem 0.85rem;
+  color: var(--site-ink);
+  border: 0;
+  text-decoration: none;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+.site-header nav a:hover {
+  background: #e2e3db;
+  text-decoration: none;
+}
+.site-header nav a.nav-featured,
+.site-header nav a.nav-featured:visited {
+  background: var(--site-ink);
+  color: var(--site-paper);
+  text-decoration: none;
+}
+.site-header nav a.nav-featured:hover {
+  background: var(--site-ink);
+  color: var(--site-paper);
+  text-decoration: none;
+  outline: 2px solid var(--site-ink);
+  outline-offset: 2px;
+}
+.site-footer a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+.poster {
+  display: flex;
+  flex-direction: column;
+}
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(14, 1fr);
+  grid-template-rows: minmax(230px, 42vh) minmax(110px, 19vh);
+  gap: 0.6rem;
+}
+.photo {
+  position: relative;
+  overflow: hidden;
+  min-width: 0;
+  background: #d7d5c7;
+}
+.photo img {
+  object-fit: cover;
+  filter: grayscale(1);
+}
+.photo-1 {
+  grid-column: span 6;
+}
+.photo-2 {
+  grid-column: span 8;
+}
+.photo-3 {
+  grid-column: span 3;
+}
+.photo-4 {
+  grid-column: span 7;
+}
+.photo-5 {
+  grid-column: span 4;
+}
+.poster-title {
+  position: relative;
+  margin-top: -3%;
+  padding: 1rem 0.6rem 0.4rem;
+  background: var(--site-ink);
+  color: var(--site-paper);
+  font-family: "Archivo Black", sans-serif;
+  font-weight: 400;
+  line-height: 0.86;
+}
+.poster-title-wide {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  fill: currentColor;
+}
+.poster-title-mobile {
+  display: none;
+}
+.poster-caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
+  padding-top: 0.75rem;
+  color: var(--site-ink);
+}
+.poster-origin {
+  display: flex;
+  align-items: flex-end;
+  gap: clamp(0.5rem, 1.5vw, 1.5rem);
+  min-width: 0;
+}
+.poster-origin span {
+  padding-bottom: 0.25em;
+  font-size: clamp(0.8rem, 1vw, 1rem);
+  font-weight: 700;
+  line-height: 1.15;
+}
+.poster-origin strong {
+  font-family: "Archivo Black", sans-serif;
+  font-size: clamp(2.75rem, 5vw, 4.5rem);
+  font-weight: 400;
+  line-height: 0.8;
+  letter-spacing: -0.04em;
+  transform: rotate(-3deg);
+  transform-origin: center bottom;
+}
+.poster-city {
+  flex: 0 0 auto;
+  padding-bottom: 0.1em;
+  font-family: "Archivo Black", sans-serif;
+  font-size: clamp(1.5rem, 3vw, 3rem);
+  font-weight: 400;
+  line-height: 0.9;
+  text-transform: uppercase;
+}
+.focus-section {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 3rem;
+  padding-block: clamp(6rem, 9vw, 9rem) clamp(5rem, 7vw, 7rem);
+  align-items: first baseline;
+}
+.focus-section h2 {
+  max-width: 12ch;
+  font-family: var(--font-editorial);
+  font-size: clamp(3.5rem, 7.5vw, 6rem);
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+}
+.focus-section p {
+  max-width: 28rem;
+  font-size: clamp(1.1rem, 1.5vw, 1.4rem);
+  line-height: 1.5;
+  margin-bottom: 1.8rem;
+}
+.button-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  background: #3d5181;
+  color: #f3f0d9;
+  padding: 1rem 1.25rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+.button-link:hover {
+  background: #263862;
+}
+.content-sections {
+  border-top: 1px solid #8791a3;
+}
+.editorial-section {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  align-items: first baseline;
+  gap: 3rem;
+  padding-block: clamp(3rem, 6vw, 6rem);
+  border-bottom: 1px solid #8791a3;
+  scroll-margin-top: 1.5rem;
+}
+.editorial-section h2 {
+  font-size: clamp(1rem, 1.3vw, 1.2rem);
+  font-weight: 700;
+}
+.section-copy {
+  max-width: 45rem;
+}
+.section-copy p:not(.section-lead) {
+  max-width: 60ch;
+  font-size: 1.05rem;
+  line-height: 1.65;
+}
+.section-lead {
+  font-family: var(--font-editorial);
+  font-size: clamp(2.5rem, 4vw, 4rem);
+  line-height: 1;
+  margin-bottom: 1.25rem;
+}
+.text-link {
+  display: inline-block;
+  margin-top: 1.5rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+.text-link:hover {
+  text-decoration-thickness: 2px;
+}
+.about-section .section-lead {
+  max-width: 13ch;
+}
+
+.play-section .button-link {
+  margin-top: 1.5rem;
+}
+.season-feature {
+  position: relative;
+  margin-block: clamp(2rem, 5vw, 4rem);
+  isolation: isolate;
+  padding-block: clamp(2rem, 5vw, 5rem);
+  color: var(--site-paper);
+  border: 0;
+}
+.season-feature::before {
+  content: "";
+  position: absolute;
+  inset: 0 -1rem;
+  z-index: -1;
+  background: var(--site-ink);
+}
+.editorial-section:has(+ .season-feature) {
+  border-bottom: 0;
+}
+.season-feature .section-lead {
+  max-width: 12ch;
+  font-size: clamp(3.2rem, 6vw, 6rem);
+}
+.season-feature .button-link {
+  background: var(--site-paper);
+  color: var(--site-ink);
+}
+.season-feature .button-link:hover {
+  background: #e2e3db;
+}
+.season-feature .text-link {
+  color: var(--site-paper);
+}
+.orchestra-site .season-feature a:focus-visible {
+  outline-color: var(--site-paper);
+}
+.contact-section {
+  grid-template-columns: 1fr 1.4fr;
+  padding-block: clamp(2.5rem, 5vw, 4rem);
+}
+.contact-section .section-lead {
+  font-size: clamp(2.5rem, 3.5vw, 3.5rem);
+}
+.contact-section .text-link {
+  margin-top: 1rem;
+}
+.site-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+  padding-block: clamp(3rem, 5vw, 5rem);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+.footer-identity {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-width: 0;
+  font-family: var(--font-editorial);
+  font-size: clamp(1.7rem, 2.5vw, 2.5rem);
+  line-height: 0.95;
+}
+.footer-color-filter {
+  position: absolute;
+  pointer-events: none;
+}
+.footer-emblem {
+  filter: url(#footer-blue);
+  display: block;
+  flex: 0 0 64px;
+  width: 64px;
+  max-width: 64px;
+  height: auto;
+}
+.footer-top {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  min-height: 52px;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--site-ink);
+  font-size: 0.9rem;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+.site-footer .footer-top:hover {
+  background: var(--site-ink);
+  color: var(--site-paper);
+  text-decoration: none;
+}
+.footer-top-arrow {
+  font-size: 1.35rem;
+  line-height: 1;
+}
+@media (max-width: 700px) {
+  .wrap {
+    width: calc(100% - 2rem);
+  }
+  .site-header {
+    position: relative;
+    align-items: center;
+    flex-direction: row;
+    gap: 1rem;
+    padding-block: 0.75rem;
+    z-index: 5;
+  }
+  .site-name {
+    width: 64px;
+  }
+  .site-monogram {
+    display: block;
+    height: 40px;
+  }
+  .site-wordmark {
+    display: none;
+  }
+  .menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    min-height: 44px;
+    padding: 0.5rem 0.75rem;
+    color: var(--site-ink);
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .menu-icon {
+    display: flex;
+    width: 20px;
+    height: 16px;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+  }
+  .menu-icon span {
+    display: block;
+    height: 2px;
+    width: 100%;
+    background: currentColor;
+    transition: transform 0.2s ease;
+  }
+  .menu-toggle[aria-expanded="true"] .menu-icon span:first-child {
+    transform: translateY(3.5px) rotate(45deg);
+  }
+  .menu-toggle[aria-expanded="true"] .menu-icon span:last-child {
+    transform: translateY(-3.5px) rotate(-45deg);
+  }
+  .site-header nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 0.5rem 1rem 1rem;
+    background: var(--site-paper);
+    border: 1px solid var(--site-ink);
+    box-shadow: 0 12px 24px rgb(22 31 51 / 0.12);
+  }
+  .site-header nav.is-open {
+    display: flex;
+  }
+  .site-header nav a,
+  .site-header nav a:visited {
+    justify-content: space-between;
+    min-height: 52px;
+    padding: 0.75rem;
+    font-size: 1rem;
+  }
+  .poster {
+    height: calc(100svh - 68px);
+    min-height: 360px;
+    padding-bottom: 1.25rem;
+  }
+  .photo-grid {
+    flex: 1 1 0;
+    min-height: 180px;
+    grid-template-rows: minmax(0, 2fr) minmax(0, 1fr);
+    gap: 0.35rem;
+  }
+  .poster-title,
+  .poster-caption {
+    gap: 0.5rem;
+    padding-top: 0.8rem;
+  }
+  .poster-origin { gap: 0.45rem; }
+  .poster-origin span { font-size: 0.75rem; }
+  .poster-origin strong { font-size: clamp(2.2rem, 10.5vw, 3.5rem); }
+  .poster-city { font-size: clamp(0.9rem, 5vw, 1.5rem); }
+  .focus-section {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    padding-block: 4.5rem 4rem;
+  }
+  .focus-section h2 {
+    font-size: clamp(3rem, 11vw, 4rem);
+  }
+  .focus-section p {
+    margin-bottom: 1.25rem;
+  }
+  .editorial-section {
+    grid-template-columns: 1fr;
+    align-items: start;
+    gap: 1.5rem;
+  }
+  .season-feature {
+    margin-block: 2rem;
+    padding-block: 2rem 2.5rem;
+  }
+  .season-feature .section-lead {
+    font-size: clamp(3.25rem, 14vw, 4.5rem);
+  }
+  .contact-section {
+    gap: 1rem;
+  }
+  .site-footer {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 2rem;
+  }
+  .footer-top {
+    align-self: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-icon span {
+    transition: none;
+  }
+}
+
+/* The poster settles like a freshly placed print; links keep their targets still. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+  .photo-grid {
+    animation: poster-unveil 800ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .poster-title {
+    animation: masthead-settle 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .site-header nav.is-open {
+    animation: menu-arrive 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    transform-origin: top center;
+  }
+  .button-link span,
+  .footer-top-arrow {
+    display: inline-block;
+    transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  @media (hover: hover) {
+    .button-link:hover span {
+      transform: translate(3px, -3px);
+    }
+    .footer-top:hover .footer-top-arrow {
+      transform: translateY(-4px);
+    }
+  }
+}
+@keyframes poster-unveil {
+  from {
+    clip-path: inset(0 0 3% 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes masthead-settle {
+  from {
+    transform: translateY(10px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+@keyframes menu-arrive {
+  from {
+    opacity: 0.85;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* The photographs respond gently to the reader leaving the opening poster.
+   Unsupported browsers and reduced-motion users keep the static composition. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .photo img {
+      animation: photograph-drift linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 100%;
+    }
+  }
+}
+@keyframes photograph-drift {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.06);
+  }
+}
+
+/* Section labels and copy enter together, keeping their shared editorial grid. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .focus-section,
+    .editorial-section {
+      view-timeline-name: --section-entry;
+      view-timeline-axis: block;
+    }
+    .focus-section > *,
+    .editorial-section > * {
+      animation: section-reveal cubic-bezier(0.16, 1, 0.3, 1) both;
+      animation-timeline: --section-entry;
+      animation-range: entry 0% entry 70%;
+    }
+    .play-section .section-lead {
+      transform-origin: left center;
+      animation: invitation-reveal cubic-bezier(0.16, 1, 0.3, 1) both;
+      animation-timeline: --section-entry;
+      animation-range: entry 8% entry 85%;
+    }
+    .play-section .section-copy > p:not(.section-lead),
+    .play-section .section-copy > a {
+      animation: invitation-detail cubic-bezier(0.16, 1, 0.3, 1) both;
+      animation-timeline: --section-entry;
+      animation-range: entry 20% entry 95%;
+    }
+    .focus-section:focus-within > *,
+    .editorial-section:focus-within > *,
+    .play-section:focus-within .section-copy > * {
+      animation: none;
+    }
+  }
+}
+@keyframes section-reveal {
+  from {
+    opacity: 0.9;
+    transform: translateY(2rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes invitation-reveal {
+  from {
+    opacity: 0.8;
+    clip-path: inset(0 0 20% 0);
+    filter: blur(2px);
+    transform: translateY(1.5rem) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0);
+    filter: blur(0);
+    transform: translateY(0) scale(1);
+  }
+}
+@keyframes invitation-detail {
+  from {
+    opacity: 0.95;
+    transform: translateY(1rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Let the photographs share the remaining viewport with the masthead and colophon. */
+@media (min-width: 701px) and (min-height: 600px) {
+  .poster {
+    height: calc(100svh - 7rem);
+    min-height: 410px;
+    padding-bottom: 1.25rem;
+  }
+  .photo-grid {
+    flex: 1 1 0;
+    min-height: 180px;
+    grid-template-rows: minmax(0, 2fr) minmax(0, 1fr);
+  }
+  .poster-title, .poster-caption { flex: 0 0 auto; }
 }
