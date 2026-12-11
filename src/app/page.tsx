@@ -80,7 +80,7 @@ export default function Home() {
           </svg>
         </h1>
         <div className="poster-caption">
-          <p className="poster-origin"><span>En blåsorkester<br />sedan</span><strong>1861</strong></p>
+          <p className="poster-origin"><span>En blåsorkester sedan 1861</span></p>
           <span className="poster-city">Eskilstuna</span>
         </div>
       </section>
