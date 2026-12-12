@@ -289,6 +289,19 @@
   text-decoration: underline;
   text-underline-offset: 0.25em;
 }
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 2rem;
+  font-weight: 700;
+}
+.footer-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+}
 .poster {
   display: flex;
   flex-direction: column;
@@ -374,26 +387,6 @@
   line-height: 0.9;
   text-transform: uppercase;
 }
-.focus-section {
-  display: grid;
-  grid-template-columns: 1fr 1.4fr;
-  gap: 3rem;
-  padding-block: clamp(6rem, 9vw, 9rem) clamp(5rem, 7vw, 7rem);
-  align-items: first baseline;
-}
-.focus-section h2 {
-  max-width: 12ch;
-  font-family: var(--font-editorial);
-  font-size: clamp(3.5rem, 7.5vw, 6rem);
-  line-height: 0.9;
-  letter-spacing: -0.03em;
-}
-.focus-section p {
-  max-width: 28rem;
-  font-size: clamp(1.1rem, 1.5vw, 1.4rem);
-  line-height: 1.5;
-  margin-bottom: 1.8rem;
-}
 .button-link {
   display: inline-flex;
   align-items: center;
@@ -410,21 +403,71 @@
   background: #263862;
 }
 .content-sections {
+  margin-top: clamp(4rem, 8vw, 8rem);
   border-top: 1px solid #8791a3;
 }
 .editorial-section {
   display: grid;
   grid-template-columns: 1fr 1.4fr;
-  align-items: first baseline;
-  gap: 3rem;
-  padding-block: clamp(3rem, 6vw, 6rem);
+  align-items: start;
+  gap: clamp(3rem, 7vw, 7rem);
+  padding-block: clamp(4rem, 7vw, 7rem);
   border-bottom: 1px solid #8791a3;
-  scroll-margin-top: 1.5rem;
+  scroll-margin-top: 0;
 }
 .editorial-section h2 {
   font-size: clamp(1rem, 1.3vw, 1.2rem);
   font-weight: 700;
 }
+.section-heading {
+  display: grid;
+  gap: 2rem;
+}
+.section-photo {
+  position: relative;
+  overflow: hidden;
+  background: #d7d5c7;
+}
+.section-photo img {
+  object-fit: cover;
+  filter: grayscale(1);
+}
+.about-photo { aspect-ratio: 4 / 3; }
+.concert-photo { aspect-ratio: 16 / 10; }
+.concert-photo img { object-position: center 46%; }
+.join-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: stretch;
+  background: var(--site-ink);
+  color: var(--site-paper);
+  margin-block: clamp(1.5rem, 4vw, 4rem);
+}
+.join-copy {
+  padding: clamp(2rem, 5vw, 5rem);
+  align-self: center;
+}
+.join-copy h2 {
+  max-width: 10ch;
+  font-family: var(--font-editorial);
+  font-size: clamp(3.5rem, 6vw, 6rem);
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+}
+.join-copy p {
+  max-width: 32rem;
+  margin-block: 1.5rem 2rem;
+  font-size: clamp(1.05rem, 1.4vw, 1.3rem);
+  line-height: 1.55;
+}
+.join-copy .button-link {
+  background: var(--site-paper);
+  color: var(--site-ink);
+}
+.join-copy .button-link:hover { background: #e2e3db; }
+.orchestra-site .join-section a:focus-visible { outline-color: var(--site-paper); }
+.join-photo { min-height: 26rem; }
+.join-photo img { object-position: center 48%; }
 .section-copy {
   max-width: 45rem;
 }
@@ -453,12 +496,9 @@
   max-width: 13ch;
 }
 
-.play-section .button-link {
-  margin-top: 1.5rem;
-}
 .season-feature {
   position: relative;
-  margin-block: clamp(2rem, 5vw, 4rem);
+  margin-block: 0;
   isolation: isolate;
   padding-block: clamp(2rem, 5vw, 5rem);
   color: var(--site-paper);
@@ -491,24 +531,50 @@
 .orchestra-site .season-feature a:focus-visible {
   outline-color: var(--site-paper);
 }
-.contact-section {
-  grid-template-columns: 1fr 1.4fr;
-  padding-block: clamp(2.5rem, 5vw, 4rem);
-}
-.contact-section .section-lead {
-  font-size: clamp(2.5rem, 3.5vw, 3.5rem);
-}
-.contact-section .text-link {
-  margin-top: 1rem;
-}
 .site-footer {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1.5rem;
-  padding-block: clamp(3rem, 5vw, 5rem);
+  background: var(--site-ink);
+  color: var(--site-paper);
+}
+.footer-inner {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: clamp(2.5rem, 5vw, 5rem) 3rem;
+  padding-block: clamp(4rem, 7vw, 7rem) 1.5rem;
   font-size: 0.95rem;
   font-weight: 700;
+}
+.orchestra-site .site-footer a:focus-visible { outline-color: var(--site-paper); }
+.footer-contact {
+  grid-column: 2;
+  grid-row: 1;
+  max-width: 32rem;
+}
+.footer-contact h2 {
+  font-family: var(--font-editorial);
+  font-size: clamp(4rem, 7vw, 6rem);
+  line-height: 0.9;
+  margin-bottom: 1.5rem;
+}
+.footer-contact p {
+  font-size: 1.05rem;
+  font-weight: 400;
+  line-height: 1.65;
+}
+.footer-links {
+  grid-column: 2;
+}
+.footer-masthead {
+  grid-column: 1 / -1;
+  border-top: 1px solid currentColor;
+  padding-top: 1.5rem;
+  font-family: "Archivo Black", sans-serif;
+  line-height: 0.86;
+}
+.footer-masthead svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  fill: currentColor;
 }
 .footer-identity {
   display: flex;
@@ -652,36 +718,33 @@
   .poster-origin span { font-size: 0.75rem; }
   .poster-origin strong { font-size: clamp(1.25rem, 5.2vw, 1.6rem); }
   .poster-city { font-size: clamp(0.9rem, 5vw, 1.5rem); }
-  .focus-section {
-    grid-template-columns: 1fr;
-    gap: 1rem;
-    padding-block: 4.5rem 4rem;
-  }
-  .focus-section h2 {
-    font-size: clamp(3rem, 11vw, 4rem);
-  }
-  .focus-section p {
-    margin-bottom: 1.25rem;
-  }
   .editorial-section {
     grid-template-columns: 1fr;
     align-items: start;
     gap: 1.5rem;
   }
+  .section-heading { gap: 1rem; }
+  .section-photo:not(.join-photo) { aspect-ratio: 16 / 9; }
+  .join-section { grid-template-columns: 1fr; }
+  .join-copy { padding: 3rem 1.5rem; }
+  .join-copy h2 { font-size: clamp(3.25rem, 13vw, 4.5rem); }
+  .join-photo { min-height: 0; aspect-ratio: 16 / 10; }
   .season-feature {
-    margin-block: 2rem;
     padding-block: 2rem 2.5rem;
   }
   .season-feature .section-lead {
     font-size: clamp(3.25rem, 14vw, 4.5rem);
   }
-  .contact-section {
-    gap: 1rem;
+  .footer-inner {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
   }
-  .site-footer {
-    align-items: stretch;
-    flex-direction: column;
-    gap: 2rem;
+  .footer-contact {
+    grid-column: 1;
+    grid-row: auto;
+  }
+  .footer-links {
+    grid-column: 1;
   }
   .footer-top {
     align-self: flex-start;
@@ -750,14 +813,46 @@
   }
 }
 
-/* The photographs respond gently to the reader leaving the opening poster.
-   Unsupported browsers and reduced-motion users keep the static composition. */
+/* The page unfolds like a sequence of printed photographs. The static layout
+   remains the default for browsers without scroll-driven animations. */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     .photo img {
       animation: photograph-drift linear both;
       animation-timeline: view();
       animation-range: exit 0% exit 100%;
+    }
+    .section-photo {
+      view-timeline-name: --photo-entry;
+      view-timeline-axis: block;
+    }
+    .section-photo img {
+      animation: photograph-open cubic-bezier(0.16, 1, 0.3, 1) both;
+      animation-timeline: --photo-entry;
+      animation-range: entry 0% entry 100%;
+    }
+    .editorial-section .section-photo {
+      animation: print-unfold cubic-bezier(0.16, 1, 0.3, 1) both;
+      animation-timeline: --photo-entry;
+      animation-range: entry 0% entry 100%;
+    }
+    .join-section {
+      view-timeline-name: --invitation-entry;
+      view-timeline-axis: block;
+    }
+    .join-copy {
+      animation: invitation-arrive cubic-bezier(0.16, 1, 0.3, 1) both;
+      animation-timeline: --invitation-entry;
+      animation-range: entry 0% entry 85%;
+    }
+    .join-photo {
+      animation: invitation-open cubic-bezier(0.16, 1, 0.3, 1) both;
+      animation-timeline: --invitation-entry;
+      animation-range: entry 0% entry 100%;
+    }
+    .join-section:focus-within .join-copy,
+    .join-section:focus-within .join-photo {
+      animation: none;
     }
   }
 }
@@ -769,75 +864,22 @@
     transform: scale(1.06);
   }
 }
-
-/* Section labels and copy enter together, keeping their shared editorial grid. */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .focus-section,
-    .editorial-section {
-      view-timeline-name: --section-entry;
-      view-timeline-axis: block;
-    }
-    .focus-section > *,
-    .editorial-section > * {
-      animation: section-reveal cubic-bezier(0.16, 1, 0.3, 1) both;
-      animation-timeline: --section-entry;
-      animation-range: entry 0% entry 70%;
-    }
-    .play-section .section-lead {
-      transform-origin: left center;
-      animation: invitation-reveal cubic-bezier(0.16, 1, 0.3, 1) both;
-      animation-timeline: --section-entry;
-      animation-range: entry 8% entry 85%;
-    }
-    .play-section .section-copy > p:not(.section-lead),
-    .play-section .section-copy > a {
-      animation: invitation-detail cubic-bezier(0.16, 1, 0.3, 1) both;
-      animation-timeline: --section-entry;
-      animation-range: entry 20% entry 95%;
-    }
-    .focus-section:focus-within > *,
-    .editorial-section:focus-within > *,
-    .play-section:focus-within .section-copy > * {
-      animation: none;
-    }
-  }
+@keyframes photograph-open {
+  from { transform: scale(1.24); }
+  to { transform: scale(1); }
 }
-@keyframes section-reveal {
-  from {
-    opacity: 0.9;
-    transform: translateY(2rem);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+@keyframes print-unfold {
+  from { clip-path: inset(0 0 24% 0); }
+  to { clip-path: inset(0); }
 }
-@keyframes invitation-reveal {
-  from {
-    opacity: 0.8;
-    clip-path: inset(0 0 20% 0);
-    filter: blur(2px);
-    transform: translateY(1.5rem) scale(0.96);
-  }
-  to {
-    opacity: 1;
-    clip-path: inset(0);
-    filter: blur(0);
-    transform: translateY(0) scale(1);
-  }
+@keyframes invitation-arrive {
+  from { transform: translateY(3rem); }
+  to { transform: translateY(0); }
 }
-@keyframes invitation-detail {
-  from {
-    opacity: 0.95;
-    transform: translateY(1rem);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+@keyframes invitation-open {
+  from { clip-path: inset(0 0 38% 0); }
+  to { clip-path: inset(0); }
 }
-
 /* Let the photographs share the remaining viewport with the masthead and colophon. */
 @media (min-width: 701px) and (min-height: 600px) {
   .poster {

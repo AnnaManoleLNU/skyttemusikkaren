@@ -4,21 +4,6 @@ import { SiteHeader } from "@/components/site-header";
 // Change this to "concerts" when the next concert is the seasonal priority.
 const seasonalFocus: "play" | "concerts" = "play" as "play" | "concerts";
 
-const focus =
-  seasonalFocus === "play"
-    ? {
-        href: "#spela-med-oss",
-        label: "Spela med oss",
-        heading: "Ska vi spela ihop?",
-        text: "Vi letar efter fler att spela med. Är du nyfiken på att vara med?",
-      }
-    : {
-        href: "#konserter",
-        label: "Våra konserter",
-        heading: "Kom och lyssna!",
-        text: "Välkommen på konsert med Skyttemusikkåren i Eskilstuna.",
-      };
-
 const photos = [
   {
     src: "/1.jpg",
@@ -85,19 +70,14 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="focus-section wrap" aria-labelledby="focus-title">
-        <h2 id="focus-title">{focus.heading}</h2>
-        <div>
-          <p>{focus.text}</p>
-          <a className="button-link" href={focus.href}>
-            {focus.label} <span aria-hidden="true">↗</span>
-          </a>
-        </div>
-      </section>
-
       <div className="content-sections wrap">
         <section id="om-oss" className="editorial-section about-section">
-          <h2>Om oss</h2>
+          <div className="section-heading">
+            <h2>Om oss</h2>
+            <figure className="section-photo about-photo">
+              <Image src="/1.jpg" alt="Dirigent under en repetition" fill sizes="(max-width: 700px) 100vw, 35vw" />
+            </figure>
+          </div>
           <div className="section-copy">
             <p className="section-lead">Musik genom generationer.</p>
             <p>
@@ -113,7 +93,12 @@ export default function Home() {
           id="konserter"
           className={`editorial-section concert-section${seasonalFocus === "concerts" ? " season-feature" : ""}`}
         >
-          <h2>Konserter</h2>
+          <div className="section-heading">
+            <h2>Konserter</h2>
+            <figure className="section-photo concert-photo">
+              <Image src="/5.jpg" alt="Musiker under en repetition" fill sizes="(max-width: 700px) 100vw, 35vw" />
+            </figure>
+          </div>
           <div className="section-copy">
             <p className="section-lead">Välkommen att lyssna.</p>
             <p>
@@ -128,41 +113,21 @@ export default function Home() {
             </a>
           </div>
         </section>
-        <section
-          id="spela-med-oss"
-          className={`editorial-section play-section${seasonalFocus === "play" ? " season-feature" : ""}`}
-        >
-          <h2>Spela med oss</h2>
-          <div className="section-copy">
-            <p className="section-lead">En plats för fler musiker.</p>
-            <p>
-              Spelar du ett instrument och skulle vilja spela i en orkester?
-              Skriv gärna till oss på Facebook och berätta vad du spelar.
-            </p>
-            <a
-              className="button-link"
-              href="https://www.facebook.com/skyttemusikkaren/"
-            >
+        <section id="spela-med-oss" className="join-section" aria-labelledby="join-title">
+          <div className="join-copy">
+            <h2 id="join-title">Ska vi spela ihop?</h2>
+            <p>Spelar du ett instrument och skulle vilja spela i en orkester? Skriv gärna till oss på Facebook och berätta vad du spelar.</p>
+            <a className="button-link" href="https://www.facebook.com/skyttemusikkaren/">
               Kontakta oss på Facebook <span aria-hidden="true">↗</span>
             </a>
           </div>
-        </section>
-        <section id="kontakt" className="editorial-section contact-section">
-          <h2>Kontakt</h2>
-          <div className="section-copy">
-            <p className="section-lead">Hör av dig.</p>
-            <p>Har du frågor? Skicka ett meddelande till oss på Facebook.</p>
-            <a
-              className="text-link"
-              href="https://www.facebook.com/skyttemusikkaren/"
-            >
-              Eskilstuna Skyttemusikkår på Facebook{" "}
-              <span aria-hidden="true">↗</span>
-            </a>
-          </div>
+          <figure className="section-photo join-photo">
+            <Image src="/3.jpg" alt="Trumpetare under en repetition" fill sizes="(max-width: 700px) 100vw, 45vw" />
+          </figure>
         </section>
       </div>
-      <footer className="site-footer wrap">
+      <footer id="kontakt" className="site-footer">
+        <div className="footer-inner wrap">
         <div className="footer-identity">
           <svg aria-hidden="true" width="0" height="0" className="footer-color-filter">
             <filter id="footer-blue" colorInterpolationFilters="sRGB">
@@ -182,7 +147,28 @@ export default function Home() {
             Skyttemusikkår
           </span>
         </div>
-        <a href="#toppen">Tillbaka till toppen ↑</a>
+        <div className="footer-contact">
+          <h2>Hör av dig.</h2>
+          <p>Har du frågor? Skicka ett meddelande till oss på Facebook.</p>
+          <a className="text-link" href="https://www.facebook.com/skyttemusikkaren/">
+            Kontakta oss på Facebook <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+        <nav className="footer-links" aria-label="Sociala medier och sidnavigering">
+          <a href="https://www.facebook.com/skyttemusikkaren/">
+            Facebook <span aria-hidden="true">↗</span>
+          </a>
+          <a href="https://www.instagram.com/eskilstunaskyttemusikkar/">
+            Instagram <span aria-hidden="true">↗</span>
+          </a>
+          <a href="#toppen">Tillbaka till toppen ↑</a>
+        </nav>
+        <div className="footer-masthead" aria-hidden="true">
+          <svg viewBox="0 -20 1000 120" preserveAspectRatio="none">
+            <text x="0" y="90" fontSize="100" textLength="1000" lengthAdjust="spacingAndGlyphs">SKYTTEMUSIKKÅREN</text>
+          </svg>
+        </div>
+        </div>
       </footer>
     </main>
   );
